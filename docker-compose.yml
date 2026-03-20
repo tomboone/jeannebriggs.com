@@ -1,0 +1,17 @@
+services:
+  web:
+    image: nginx:alpine
+    volumes:
+      - .:/usr/share/nginx/html:ro
+    networks:
+      - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.jeannebriggs.rule=Host(`jeannebriggs.localhost`)"
+      - "traefik.http.routers.jeannebriggs.tls=true"
+      - "traefik.http.routers.jeannebriggs.entrypoints=websecure"
+      - "traefik.http.services.jeannebriggs.loadbalancer.server.port=80"
+
+networks:
+  proxy:
+    external: true

@@ -1,0 +1,14 @@
+.idea
+.DS_Store
+
+infrastructure/.terraform/
+infrastructure/*.tfstate
+infrastructure/*.tfstate.backup
+infrastructure/.terraform.lock.hcl
+
+settings.local.json
+
+.env
+*.env
+
+.superpowers/
